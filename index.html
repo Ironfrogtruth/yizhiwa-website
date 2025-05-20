@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>益智蛙 - 个人官网</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/logo.png" alt="益智蛙">
+                    <span>益智蛙</span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">主页</a></li>
+                    <li><a href="pages/articles.html">文章</a></li>
+                    <li><a href="pages/about.html">关于我</a></li>
+                    <li><a href="pages/contact.html">联系</a></li>
+                </ul>
+            </nav>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>欢迎来到<span class="highlight">益智蛙</span>的个人空间</h1>
+                <p>分享我的思考、学习和创作</p>
+            </div>
+        </section>
+
+        <section class="articles">
+            <div class="container">
+                <h2>最新文章</h2>
+                <div class="articles-grid" id="articles-container">
+                    <!-- 文章将通过JS动态加载 -->
+                </div>
+                <div class="pagination">
+                    <button id="prev-page" disabled>上一页</button>
+                    <span id="page-indicator">第 <span id="current-page">1</span> 页</span>
+                    <button id="next-page">下一页</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <img src="images/logo.png" alt="益智蛙" class="footer-logo">
+                    <p>益智蛙 - 分享知识，启迪思考</p>
+                </div>
+                <div class="social-links">
+                    <a href="#" title="微信"><i class="fab fa-weixin"></i></a>
+                    <a href="#" title="微博"><i class="fab fa-weibo"></i></a>
+                    <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 益智蛙. 保留所有权利 | 网站：<a href="https://www.yizhiwa.cn">www.yizhiwa.cn</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html> 

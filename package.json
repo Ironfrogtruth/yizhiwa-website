@@ -1,0 +1,28 @@
+{
+  "name": "yizhiwa-website",
+  "version": "1.0.0",
+  "description": "益智蛙个人官网",
+  "main": "index.js",
+  "scripts": {
+    "dev": "lite-server",
+    "fetch-articles": "node scripts/fetch_articles.js",
+    "build": "npm run fetch-articles",
+    "deploy": "npm run build && netlify deploy --prod"
+  },
+  "keywords": [
+    "yizhiwa",
+    "educational",
+    "personal-website"
+  ],
+  "author": "益智蛙团队",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.0",
+    "jsdom": "^22.1.0",
+    "turndown": "^7.1.2"
+  },
+  "devDependencies": {
+    "lite-server": "^2.6.1",
+    "netlify-cli": "^17.0.0"
+  }
+} 
