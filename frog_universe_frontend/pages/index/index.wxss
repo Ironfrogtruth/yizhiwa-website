@@ -1,0 +1,53 @@
+/**index.wxss**/
+.userinfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #aaa; /* Default color, can be overridden by open-data */
+  margin-bottom: 40rpx; /* Added margin */
+}
+
+.userinfo-avatar {
+  overflow: hidden;
+  width: 128rpx;
+  height: 128rpx;
+  margin: 20rpx;
+  border-radius: 50%;
+}
+
+.usermotto {
+  margin-top: 100rpx; /* Reduced margin-top */
+  margin-bottom: 80rpx; /* Added margin-bottom */
+}
+
+.userinfo-nickname {
+  color: #333; /* Changed to a more visible color */
+}
+
+.motto {
+  text-align: center;
+  font-size: 32rpx; /* Slightly increased font size */
+  color: #555; /* Darker motto color */
+}
+
+.section-navigation {
+  margin-top: 50rpx;
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx; /* Adds space between buttons */
+}
+
+.nav-button {
+  background-color: #1AAD19; /* WeChat Green */
+  color: white;
+  border: none;
+  padding: 15rpx 0; /* Adjusted padding */
+  font-size: 30rpx;
+  border-radius: 8rpx;
+  text-align: center;
+}
+
+.nav-button:hover {
+  background-color: #179B16; /* Darker green on hover */
+}

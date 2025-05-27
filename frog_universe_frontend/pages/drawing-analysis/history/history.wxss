@@ -1,0 +1,145 @@
+/* pages/drawing-analysis/history/history.wxss */
+.container {
+  padding: 20rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: #f0f4f7; /* A soft, cool background */
+}
+
+.loading-container, .empty-container {
+  display: flex;
+  flex-direction: column; /* Allow button below text */
+  justify-content: center;
+  align-items: center;
+  min-height: 300rpx; /* Ensure it takes some space */
+  color: #8896a0; /* Softer text color */
+  font-size: 30rpx;
+  text-align: center;
+  padding: 20rpx;
+}
+
+.empty-container .nav-button {
+  margin-top: 30rpx;
+  background-color: #007bff;
+  color: white;
+  padding: 15rpx 40rpx;
+  font-size: 30rpx;
+  border-radius: 8rpx;
+}
+
+
+.error-message {
+  color: #d9534f; /* Bootstrap danger color */
+  text-align: center;
+  padding: 40rpx 20rpx;
+  font-size: 30rpx;
+}
+
+.retry-button {
+  margin-top: 20rpx;
+  background-color: #5cb85c; /* Bootstrap success color */
+  color: white;
+  font-size: 30rpx;
+  padding: 10rpx 30rpx;
+}
+
+.submission-list {
+  width: 100%;
+  height: calc(100vh - 40rpx); /* Adjust if needed */
+}
+
+.submission-item {
+  display: flex;
+  background-color: #fff;
+  padding: 25rpx;
+  margin-bottom: 25rpx;
+  border-radius: 12rpx;
+  box-shadow: 0 5rpx 15rpx rgba(0,50,100,0.08);
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+}
+
+.submission-item:active {
+  transform: scale(0.98);
+}
+
+.item-left {
+  flex-shrink: 0;
+  margin-right: 25rpx;
+}
+
+.thumbnail-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 8rpx;
+  background-color: #e9ecef; /* Placeholder bg for image */
+}
+
+.item-right {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.submission-id {
+  font-size: 24rpx;
+  color: #6c757d; /* Bootstrap secondary text color */
+  margin-bottom: 5rpx;
+}
+
+.submission-date {
+  font-size: 26rpx;
+  color: #555;
+  margin-bottom: 8rpx;
+}
+
+.child-info {
+  font-size: 26rpx;
+  color: #007bff;
+  margin-bottom: 8rpx;
+}
+
+.status-text {
+  font-size: 28rpx;
+  font-weight: 500;
+  padding: 5rpx 0;
+}
+
+/* Status specific styling */
+.status-pending .status-text { color: #ffc107; } /* Bootstrap warning */
+.status-processing .status-text { color: #17a2b8; } /* Bootstrap info */
+.status-completed .status-text { color: #28a745; } /* Bootstrap success */
+.status-failed .status-text { color: #dc3545; } /* Bootstrap danger */
+.status-unknown .status-text { color: #6c757d; }
+
+.analyze-btn, .view-report-btn {
+  font-size: 26rpx;
+  padding: 10rpx 20rpx;
+  margin-top: 10rpx;
+  border-radius: 6rpx;
+  text-align: center;
+}
+
+.analyze-btn {
+  background-color: #007bff;
+  color: white;
+}
+.analyze-btn[disabled] {
+  background-color: #cce5ff;
+  color: #004085;
+}
+
+
+.view-report-btn {
+  background-color: #28a745;
+  color: white;
+}
+
+
+.loading-more, .all-loaded-message {
+  text-align: center;
+  color: #8896a0;
+  padding: 30rpx 0;
+  font-size: 26rpx;
+}

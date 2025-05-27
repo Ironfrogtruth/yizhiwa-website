@@ -1,0 +1,58 @@
+<!--pages/drawing-analysis/history/history.wxml-->
+<view class="container">
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <text>加载提交历史中...</text>
+  </view>
+  <block wx:else>
+    <view wx:if="{{submissions.length === 0 && !error}}" class="empty-container">
+      <text>您还没有提交过画作分析，快去上传吧！</text>
+      <button class="nav-button" bindtap="navigateToUpload">去上传画作</button>
+    </view>
+    <view wx:if="{{error}}" class="error-message">
+      <text>{{error}}</text>
+      <button bindtap="fetchSubmissions" class="retry-button">重试</button>
+    </view>
+    <scroll-view wx:else scroll-y="true" class="submission-list" bindscrolltolower="loadMoreSubmissions">
+      <view 
+        wx:for="{{submissions}}" 
+        wx:key="id" 
+        class="submission-item card {{item.status_class}}"
+        data-submission-id="{{item.id}}"
+        data-status="{{item.ai_analysis_status}}"
+        bindtap="handleItemTap">
+        <view class="item-left">
+          <image src="{{item.image_url_thumbnail}}" class="thumbnail-image" mode="aspectFill"></image>
+        </view>
+        <view class="item-right">
+          <view class="submission-id">提交ID: {{item.id}}</view>
+          <view class="submission-date">提交于: {{item.created_at_formatted}}</view>
+          <view class="status-text">状态: {{item.status_display}}</view>
+          <view wx:if="{{item.child_id && item.child_nickname}}" class="child-info">
+            关联孩子: {{item.child_nickname}}
+          </view>
+           <button 
+            wx:if="{{item.ai_analysis_status === 'pending' || item.ai_analysis_status === 'failed'}}" 
+            class="analyze-btn" 
+            catchtap="triggerAnalysis" 
+            data-submission-id="{{item.id}}"
+            disabled="{{item.isAnalyzing}}">
+            {{item.isAnalyzing ? '处理中...' : (item.ai_analysis_status === 'failed' ? '重新分析' : '开始分析')}}
+          </button>
+          <button 
+            wx:if="{{item.ai_analysis_status === 'completed'}}" 
+            class="view-report-btn" 
+            catchtap="navigateToReport"
+            data-submission-id="{{item.id}}">
+            查看报告
+          </button>
+        </view>
+      </view>
+      <view wx:if="{{isFetchingMore && !allDataLoaded}}" class="loading-more">
+        <text>加载更多中...</text>
+      </view>
+      <view wx:if="{{allDataLoaded && submissions.length > 0}}" class="all-loaded-message">
+        <text>已加载全部记录</text>
+      </view>
+    </scroll-view>
+  </block>
+</view>

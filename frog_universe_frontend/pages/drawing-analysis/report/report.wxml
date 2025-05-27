@@ -1,0 +1,68 @@
+<!--pages/drawing-analysis/report/report.wxml-->
+<view class="container">
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <text>加载分析报告中...</text>
+  </view>
+  <view wx:elif="{{error}}" class="error-message">
+    <text>{{error}}</text>
+    <button bindtap="fetchReport" class="retry-button">重试</button>
+  </view>
+  <block wx:else>
+    <view wx:if="{{!reportData || !reportData.submission_id}}" class="empty-container">
+       <text>未能加载报告内容。</text>
+    </view>
+    <scroll-view wx:else scroll-y="true" class="report-content">
+      <view class="section-card">
+        <view class="section-title">原始画作</view>
+        <image src="{{originalImageUrl}}" class="drawing-image" mode="widthFix" bindtap="previewOriginalImage"></image>
+        <view class="submission-info">
+          <text>提交ID: {{reportData.submission_id}}</text>
+          <text>分析于: {{reportData.generated_at_formatted}}</text>
+        </view>
+      </view>
+
+      <view class="section-card">
+        <view class="section-title">情感解读</view>
+        <text class="analysis-text">{{reportData.emotional_summary || '暂无情感解读信息。'}}</text>
+      </view>
+
+      <view class="section-card">
+        <view class="section-title">性格特质</view>
+        <text class="analysis-text">{{reportData.personality_traits || '暂无性格特质信息。'}}</text>
+      </view>
+
+      <view class="section-card">
+        <view class="section-title">创意与想象</view>
+        <text class="analysis-text">{{reportData.creative_aspects || '暂无创意与想象信息。'}}</text>
+      </view>
+
+      <view class="section-card">
+        <view class="section-title">成长建议</view>
+        <text class="analysis-text">{{reportData.improvement_suggestions || '暂无成长建议信息。'}}</text>
+      </view>
+
+      <view class="section-card" wx:if="{{reportData.recommendations && reportData.recommendations.length > 0}}">
+        <view class="section-title">基于画作的个性化推荐</view>
+        <view class="recommendations-grid">
+          <view wx:for="{{reportData.recommendations}}" wx:key="id" class="product-item">
+            <image 
+              src="{{item.customized_image_url || item.product_details.design_area_preview_image}}" 
+              class="product-image" 
+              mode="aspectFill"
+              bindtap="previewProductImage"
+              data-imageurl="{{item.customized_image_url || item.product_details.design_area_preview_image}}">
+            </image>
+            <view class="product-name">{{item.product_details.name}}</view>
+            <view class="product-description">{{item.product_details.description}}</view>
+            <view class="product-price">¥ {{item.product_details.base_price}}</view>
+            <button class="buy-button" data-product-id="{{item.product_id}}" bindtap="handleBuyProduct">了解详情/购买</button>
+          </view>
+        </view>
+      </view>
+       <view class="section-card" wx:elif="{{reportData.recommendations && reportData.recommendations.length === 0}}">
+        <view class="section-title">基于画作的个性化推荐</view>
+        <text class="analysis-text">暂无特别匹配的商品推荐。</text>
+      </view>
+    </scroll-view>
+  </block>
+</view>

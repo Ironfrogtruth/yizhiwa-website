@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/logs/logs",
+    "pages/habit-tracking/list/list",
+    "pages/habit-tracking/checkin/checkin",
+    "pages/habit-tracking/history/history",
+    "pages/drawing-analysis/upload/upload",
+    "pages/drawing-analysis/history/history",
+    "pages/drawing-analysis/report/report",
+    "pages/waerwen-game/index/index",
+    "pages/waerwen-game/game/game",
+    "pages/waerwen-game/results/results",
+    "pages/waerwen-game/subscribe/subscribe",
+    "pages/wabusi-translate/translate/translate",
+    "pages/wabusi-translate/history/history",
+    "pages/wabusi-translate/subscribe/subscribe"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "蛙宇宙",
+    "navigationBarTextStyle": "black"
+  },
+  "sitemapLocation": "sitemap.json"
+}

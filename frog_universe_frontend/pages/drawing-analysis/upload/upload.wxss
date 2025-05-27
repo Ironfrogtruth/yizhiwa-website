@@ -1,0 +1,124 @@
+/* pages/drawing-analysis/upload/upload.wxss */
+.container {
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #f7f8fa; /* Light background */
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.page-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 40rpx;
+  text-align: center;
+}
+
+.card {
+  background-color: #fff;
+  padding: 30rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 6rpx 20rpx rgba(0,0,0,0.07);
+  width: 100%;
+  margin-bottom: 30rpx;
+  box-sizing: border-box;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.upload-section .upload-btn {
+  width: 100%;
+  margin-bottom: 30rpx;
+  background-color: #007bff; /* Bootstrap primary blue */
+  color: white;
+}
+
+.upload-placeholder {
+  color: #aaa;
+  font-size: 28rpx;
+  text-align: center;
+  padding: 40rpx 20rpx;
+  border: 2rpx dashed #ddd;
+  border-radius: 8rpx;
+}
+
+.image-preview-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20rpx;
+  padding: 10rpx;
+  border: 1rpx solid #eee;
+  border-radius: 8rpx;
+}
+
+.image-preview {
+  max-width: 100%;
+  max-height: 400rpx;
+  border-radius: 4rpx;
+}
+
+.child-selection-section .picker {
+  height: 80rpx;
+  line-height: 80rpx;
+  padding: 0 20rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  background-color: #fff;
+  font-size: 30rpx;
+  color: #333;
+}
+
+.no-children-text {
+  font-size: 28rpx;
+  color: #888;
+}
+
+.link-text {
+  color: #007bff;
+  text-decoration: underline;
+  margin-left: 10rpx; /* Spacing for the link */
+}
+
+
+.submit-btn {
+  width: 100%;
+  background-color: #28a745; /* Bootstrap success green */
+  color: white;
+  margin-top: 20rpx;
+  font-size: 34rpx;
+  padding: 20rpx 0;
+}
+
+.submit-btn[disabled] {
+  background-color: #ccc;
+  color: #666;
+}
+
+.error-message, .success-message {
+  text-align: center;
+  padding: 20rpx;
+  margin-top: 20rpx;
+  width: 100%;
+  font-size: 28rpx;
+  border-radius: 8rpx;
+}
+
+.error-message {
+  color: #dc3545; /* Bootstrap danger red */
+  background-color: #f8d7da;
+}
+
+.success-message {
+  color: #155724; /* Bootstrap success dark green */
+  background-color: #d4edda;
+}

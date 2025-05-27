@@ -1,0 +1,46 @@
+<!--pages/waerwen-game/subscribe/subscribe.wxml-->
+<view class="container">
+  <view class="card subscribe-card">
+    <view class="header">
+      <image class="header-icon" src="/images/waerwen_vip.png" mode="aspectFit"></image> <!-- Placeholder VIP icon -->
+      <view class="title">娃尔文・智慧VIP</view>
+      <view class="subtitle">解锁无限畅玩，激发无限潜能！</view>
+    </view>
+
+    <view class="benefits-section">
+      <view class="benefit-item">
+        <text class="benefit-icon">✨</text>
+        <text class="benefit-text">无限畅玩所有年龄段题目</text>
+      </view>
+      <view class="benefit-item">
+        <text class="benefit-icon">📚</text>
+        <text class="benefit-text">定期更新题库，保持新鲜感</text>
+      </view>
+      <view class="benefit-item">
+        <text class="benefit-icon">💡</text>
+        <text class="benefit-text">更详细的游戏报告与分析 (敬请期待)</text>
+      </view>
+       <view class="benefit-item">
+        <text class="benefit-icon">🎁</text>
+        <text class="benefit-text">优先体验新功能与活动</text>
+      </view>
+    </view>
+
+    <view class="price-section">
+      <text class="price-label">限时特惠:</text>
+      <text class="price-value">¥19.9 / 月 (模拟)</text>
+      <text class="original-price">原价: ¥29.9 / 月</text>
+    </view>
+
+    <button 
+      class="subscribe-btn" 
+      bindtap="handleSubscribe" 
+      loading="{{isSubscribing}}"
+      disabled="{{isSubscribing}}">
+      {{isSubscribing ? '处理中...' : '立即开通・无限畅玩'}}
+    </button>
+
+    <view wx:if="{{error}}" class="error-message">{{error}}</view>
+    <view wx:if="{{successMessage}}" class="success-message">{{successMessage}}</view>
+  </view>
+</view>

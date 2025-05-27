@@ -1,0 +1,46 @@
+<!--pages/wabusi-translate/subscribe/subscribe.wxml-->
+<view class="container">
+  <view class="card subscribe-card">
+    <view class="header">
+      <image class="header-icon" src="/images/wabusi_vip.png" mode="aspectFit"></image> <!-- Placeholder VIP icon -->
+      <view class="title">娃布斯・翻译VIP</view>
+      <view class="subtitle">打破沟通界限，与孩子心意相通！</view>
+    </view>
+
+    <view class="benefits-section">
+      <view class="benefit-item">
+        <text class="benefit-icon">🚀</text>
+        <text class="benefit-text">无限次翻译，不限字数</text>
+      </view>
+      <view class="benefit-item">
+        <text class="benefit-icon">🌍</text>
+        <text class="benefit-text">支持更多语种 (敬请期待)</text>
+      </view>
+      <view class="benefit-item">
+        <text class="benefit-icon">💡</text>
+        <text class="benefit-text">优先体验AI翻译新模型</text>
+      </view>
+       <view class="benefit-item">
+        <text class="benefit-icon">📚</text>
+        <text class="benefit-text">专属翻译历史云同步 (敬请期待)</text>
+      </view>
+    </view>
+
+    <view class="price-section">
+      <text class="price-label">VIP特权专享:</text>
+      <text class="price-value">¥9.9 / 月 (模拟)</text>
+      <text class="original-price">原价: ¥19.9 / 月</text>
+    </view>
+
+    <button 
+      class="subscribe-btn" 
+      bindtap="handleSubscribe" 
+      loading="{{isSubscribing}}"
+      disabled="{{isSubscribing}}">
+      {{isSubscribing ? '处理中...' : '立即开通・畅享翻译'}}
+    </button>
+
+    <view wx:if="{{error}}" class="error-message">{{error}}</view>
+    <view wx:if="{{successMessage}}" class="success-message">{{successMessage}}</view>
+  </view>
+</view>

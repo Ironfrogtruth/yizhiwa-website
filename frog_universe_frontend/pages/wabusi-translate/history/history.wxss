@@ -1,0 +1,127 @@
+/* pages/wabusi-translate/history/history.wxss */
+.container {
+  padding: 20rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: #f8f9fa; /* Light grey background */
+}
+
+.loading-container, .empty-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 300rpx;
+  color: #6c757d; /* Muted text color */
+  font-size: 30rpx;
+  text-align: center;
+  padding: 20rpx;
+}
+
+.empty-container .nav-button {
+  margin-top: 30rpx;
+  background-color: #007bff; /* Primary blue */
+  color: white;
+  padding: 15rpx 40rpx;
+  font-size: 30rpx;
+  border-radius: 8rpx;
+}
+
+.error-message {
+  color: #dc3545; /* Danger red */
+  text-align: center;
+  padding: 40rpx 20rpx;
+  font-size: 30rpx;
+}
+
+.retry-button {
+  margin-top: 20rpx;
+  background-color: #28a745; /* Success green */
+  color: white;
+  font-size: 30rpx;
+  padding: 10rpx 30rpx;
+}
+
+.history-list {
+  width: 100%;
+  height: calc(100vh - 40rpx); /* Full height minus padding */
+}
+
+.history-item {
+  background-color: #fff;
+  padding: 25rpx 30rpx;
+  margin-bottom: 25rpx;
+  border-radius: 12rpx;
+  box-shadow: 0 5rpx 15rpx rgba(0, 0, 0, 0.07);
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15rpx;
+  padding-bottom: 10rpx;
+  border-bottom: 1rpx solid #e9ecef; /* Light separator */
+}
+
+.age-group-display {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #007bff; /* Blue */
+  background-color: #e7f3ff;
+  padding: 5rpx 15rpx;
+  border-radius: 6rpx;
+}
+
+.date-display {
+  font-size: 24rpx;
+  color: #6c757d;
+}
+
+.text-section {
+  margin-bottom: 20rpx;
+}
+
+.text-label {
+  font-size: 26rpx;
+  color: #495057; /* Dark grey */
+  font-weight: 500;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.original-text, .translated-text {
+  font-size: 28rpx;
+  color: #343a40; /* Slightly darker grey */
+  line-height: 1.6;
+  padding: 15rpx;
+  border-radius: 6rpx;
+  background-color: #f8f9fa; /* Very light grey for text background */
+  display: block; /* Ensure it takes full width for padding */
+  white-space: pre-wrap; /* Preserve whitespace and newlines */
+}
+
+.translated-text {
+  background-color: #e6ffed; /* Light green for translated text */
+  color: #1d4a22;
+}
+
+.free-tier-tag {
+  text-align: right;
+  margin-top: -10rpx; /* Pull it up slightly */
+}
+.free-tier-tag text {
+  font-size: 22rpx;
+  color: #28a745; /* Green */
+  background-color: #d4edda;
+  padding: 3rpx 10rpx;
+  border-radius: 4rpx;
+}
+
+
+.loading-more, .all-loaded-message {
+  text-align: center;
+  color: #6c757d;
+  padding: 30rpx 0;
+  font-size: 26rpx;
+}

@@ -1,0 +1,36 @@
+<!--pages/habit-tracking/history/history.wxml-->
+<view class="container">
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <text>加载中...</text>
+  </view>
+  <block wx:else>
+    <view wx:if="{{checkins.length === 0 && !error}}" class="empty-container">
+      <text>您还没有打卡记录，快去打卡吧！</text>
+    </view>
+    <view wx:if="{{error}}" class="error-message">
+      <text>{{error}}</text>
+      <button bindtap="fetchHistory" class="retry-button">重试</button>
+    </view>
+    <scroll-view wx:else scroll-y="true" class="history-list" bindscrolltolower="loadMoreHistory">
+      <view wx:for="{{checkins}}" wx:key="id" class="history-item">
+        <view class="item-header">
+          <text class="habit-name">{{item.habit_name || '未知习惯'}}</text>
+          <text class="submission-date">{{item.created_at_formatted}}</text>
+        </view>
+        <image wx:if="{{item.photo_url}}" src="{{item.photo_url}}" mode="aspectFill" class="history-photo-thumbnail" bindtap="previewImage" data-src="{{item.photo_url}}"></image>
+        <view class="status-bar {{item.status_class}}">
+          <text class="status-text">{{item.status_display}}</text>
+        </view>
+        <view wx:if="{{item.status === 'verified' && item.verified_at}}" class="verified-date">
+            审核于: {{item.verified_at_formatted}}
+        </view>
+      </view>
+      <view wx:if="{{isFetchingMore && !allDataLoaded}}" class="loading-more">
+        <text>加载更多中...</text>
+      </view>
+      <view wx:if="{{allDataLoaded && checkins.length > 0}}" class="all-loaded-message">
+        <text>已加载全部记录</text>
+      </view>
+    </scroll-view>
+  </block>
+</view>

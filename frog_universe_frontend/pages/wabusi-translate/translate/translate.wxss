@@ -1,0 +1,211 @@
+/* pages/wabusi-translate/translate/translate.wxss */
+.container {
+  padding: 20rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: #f4f6f8; /* A very light grey */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.header {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 25rpx;
+}
+
+.header-image {
+  width: 180rpx;
+  height: 180rpx;
+  margin-bottom: 10rpx;
+}
+
+.page-title {
+  font-size: 46rpx;
+  font-weight: bold;
+  color: #3a539b; /* A deep, trustworthy blue */
+  margin-bottom: 5rpx;
+}
+
+.page-subtitle {
+  font-size: 26rpx;
+  color: #6c7a89; /* Muted blue-grey */
+}
+
+.card {
+  background-color: #fff;
+  width: 100%;
+  max-width: 700rpx;
+  padding: 30rpx;
+  margin-bottom: 25rpx;
+  border-radius: 18rpx;
+  box-shadow: 0 7rpx 22rpx rgba(50, 50, 93, 0.1), 0 4rpx 10rpx rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #3a539b;
+  margin-bottom: 20rpx;
+  padding-bottom: 10rpx;
+  border-bottom: 1rpx solid #e9edf1;
+}
+
+/* Usage Status Card */
+.usage-status-card {
+  text-align: center;
+}
+.usage-status-card .status-loader {
+  color: #6c7a89;
+  font-size: 28rpx;
+}
+.usage-status-card .status-subscribed .subscribed-text {
+  color: #28a745; /* Green for subscribed */
+  font-weight: bold;
+  font-size: 30rpx;
+}
+.usage-status-card .status-subscribed .expiry-text {
+  color: #6c757d;
+  font-size: 24rpx;
+  margin-top: 5rpx;
+}
+.usage-status-card .status-free text {
+  color: #fd7e14; /* Orange for free status */
+  font-size: 28rpx;
+  display: block;
+}
+.usage-status-card .subscribe-inline-btn {
+  margin-top: 10rpx;
+  background-color: #ffc107; /* Yellow */
+  color: #333;
+  font-size: 24rpx;
+  padding: 8rpx 15rpx;
+  border-radius: 6rpx;
+  border: none;
+  display: inline-block;
+}
+
+/* Translation Card */
+.original-text-area {
+  width: 100%;
+  min-height: 180rpx;
+  padding: 20rpx;
+  border: 1rpx solid #dce4ec;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  background-color: #fdfdfe;
+  margin-bottom: 10rpx;
+}
+.char-count-display {
+  font-size: 24rpx;
+  color: #6c7a89;
+  text-align: right;
+  margin-bottom: 20rpx;
+}
+.char-count-display text {
+    color: #007bff; /* Blue for free tier limit note */
+}
+
+.age-group-selector {
+  margin-bottom: 25rpx;
+}
+.age-group-selector .selector-label {
+  font-size: 28rpx;
+  color: #495057;
+  margin-bottom: 15rpx;
+  display: block;
+}
+.age-group-selector .radio-group {
+  display: flex;
+  flex-direction: column; /* Stack radios */
+  gap: 15rpx;
+}
+.age-group-selector .radio-item {
+  font-size: 28rpx;
+  color: #333;
+  padding: 10rpx 0;
+}
+.age-group-selector .radio-item radio {
+  margin-right: 10rpx;
+  transform: scale(0.9);
+}
+
+
+.translate-btn {
+  width: 100%;
+  padding: 22rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  color: white;
+  background-color: #5469d4; /* Stripe-like purple-blue */
+  border-radius: 10rpx;
+  border: none;
+}
+.translate-btn[disabled] {
+  background-color: #a9b3d9;
+}
+
+/* Translated Result Card */
+.translated-result-card .translated-text {
+  display: block;
+  width: 100%;
+  min-height: 150rpx;
+  padding: 20rpx;
+  border: 1rpx solid #c3e6cb; /* Light green border */
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  color: #155724; /* Dark green text */
+  background-color: #d4edda; /* Very light green background */
+  line-height: 1.6;
+  box-sizing: border-box;
+  white-space: pre-wrap;
+}
+.free-tier-notice {
+    text-align: center;
+    font-size: 24rpx;
+    color: #007bff;
+    margin-top: 15rpx;
+}
+
+.error-message {
+  color: #721c24; /* Dark red */
+  background-color: #f8d7da; /* Light red */
+  border: 1rpx solid #f5c6cb;
+  text-align: center;
+  padding: 15rpx;
+  margin-top: 20rpx;
+  width: 100%;
+  max-width: 700rpx;
+  font-size: 26rpx;
+  border-radius: 8rpx;
+  box-sizing: border-box;
+}
+
+/* Actions Footer */
+.actions-footer {
+    margin-top: 30rpx;
+    width: 100%;
+    max-width: 700rpx;
+    display: flex;
+    justify-content: space-around; /* Space out buttons */
+    gap: 20rpx;
+}
+.footer-btn {
+    flex-grow: 1; /* Allow buttons to share space */
+    padding: 18rpx;
+    font-size: 28rpx;
+    border-radius: 8rpx;
+    border: none;
+    text-align: center;
+}
+.history-btn {
+    background-color: #6c757d; /* Grey */
+    color: white;
+}
+.subscribe-footer-btn {
+    background-color: #ffc107; /* Yellow */
+    color: #212529;
+}

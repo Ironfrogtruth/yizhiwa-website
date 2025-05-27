@@ -1,0 +1,76 @@
+<!--pages/waerwen-game/index/index.wxml-->
+<view class="container">
+  <view class="header">
+    <image class="header-image" src="/images/waerwen_banner.png" mode="aspectFit"></image> <!-- Placeholder image -->
+    <view class="page-title">娃尔文・智慧问答</view>
+    <view class="page-subtitle">挑战智慧，赢取奖励！</view>
+  </view>
+
+  <view wx:if="{{isLoadingStatus}}" class="status-loader">
+    <text>加载状态中...</text>
+  </view>
+  <view wx:else class="usage-status-card card">
+    <view class="card-title">游戏特权</view>
+    <block wx:if="{{usageStatus.is_subscribed}}">
+      <view class="status-subscribed">
+        <text class="subscribed-text">您是尊贵的订阅用户！</text>
+        <text wx:if="{{usageStatus.subscription_expires_at}}" class="expiry-text">有效期至: {{usageStatus.subscription_expires_at_formatted}}</text>
+        <text wx:else class="expiry-text">无限畅玩</text>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="status-free">
+        <text>今日剩余免费次数: {{usageStatus.free_plays_remaining_today || 0}} / {{usageStatus.max_free_plays_per_day || 3}}</text>
+        <button wx:if="{{(usageStatus.free_plays_remaining_today || 0) <= 0}}" class="subscribe-prompt-btn" bindtap="navigateToSubscribe">订阅解锁无限畅玩</button>
+      </view>
+    </block>
+  </view>
+
+  <view class="age-tier-selection card">
+    <view class="card-title">选择挑战难度</view>
+    <view class="tier-buttons">
+      <button 
+        class="tier-btn tier-low {{selectedAgeTier === 'low' ? 'selected' : ''}}" 
+        data-tier="low" 
+        bindtap="selectAgeTier">
+        <text class="tier-name">启蒙乐园</text>
+        <text class="tier-desc">3-6岁・记忆与表达</text>
+      </button>
+      <button 
+        class="tier-btn tier-mid {{selectedAgeTier === 'mid' ? 'selected' : ''}}" 
+        data-tier="mid" 
+        bindtap="selectAgeTier">
+        <text class="tier-name">历史探秘</text>
+        <text class="tier-desc">7-9岁・常识与历史</text>
+      </button>
+      <button 
+        class="tier-btn tier-high {{selectedAgeTier === 'high' ? 'selected' : ''}}" 
+        data-tier="high" 
+        bindtap="selectAgeTier">
+        <text class="tier-name">诗词挑战</text>
+        <text class="tier-desc">10-12岁・文学与思辨</text>
+      </button>
+    </view>
+  </view>
+  
+  <view class="game-settings card" wx:if="{{selectedAgeTier}}">
+     <view class="card-title">游戏设置</view>
+     <view class="setting-item">
+        <text class="setting-label">题目数量:</text>
+        <picker bindchange="bindNumQuestionsChange" value="{{numQuestionsIndex}}" range="{{numQuestionsOptions}}">
+            <view class="picker-value">
+            {{numQuestionsOptions[numQuestionsIndex]}} 题
+            </view>
+        </picker>
+     </view>
+  </view>
+
+  <button 
+    class="start-game-btn" 
+    bindtap="startGame" 
+    disabled="{{!selectedAgeTier || isLoadingStatus || ((usageStatus.free_plays_remaining_today || 0) <= 0 && !usageStatus.is_subscribed)}}">
+    {{isLoadingStatus ? '检查权限...' : '开始游戏'}}
+  </button>
+  
+  <view wx:if="{{error}}" class="error-message">{{error}}</view>
+</view>

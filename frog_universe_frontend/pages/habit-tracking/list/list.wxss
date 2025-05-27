@@ -1,0 +1,59 @@
+/* pages/habit-tracking/list/list.wxss */
+.container {
+  padding: 20rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: #f4f4f4;
+}
+
+.loading-container, .empty-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200rpx;
+  color: #999;
+}
+
+.habit-list {
+  width: 100%;
+}
+
+.habit-item {
+  background-color: #fff;
+  padding: 25rpx 30rpx;
+  margin-bottom: 20rpx;
+  border-radius: 10rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.05);
+  cursor: pointer;
+}
+
+.habit-item:last-child {
+  margin-bottom: 0;
+}
+
+.habit-name {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.habit-description {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+  white-space: pre-wrap; /* Allows line breaks from description */
+  word-break: break-word;
+}
+
+.habit-reward {
+  font-size: 26rpx;
+  color: #e91e63; /* A highlight color for reward */
+}
+
+/* Error message styling */
+.error-message {
+  color: red;
+  text-align: center;
+  padding: 20rpx;
+}

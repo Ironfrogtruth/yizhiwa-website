@@ -1,0 +1,18 @@
+<!--pages/habit-tracking/list/list.wxml-->
+<view class="container">
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <text>加载中...</text>
+  </view>
+  <block wx:else>
+    <view wx:if="{{habits.length === 0}}" class="empty-container">
+      <text>暂无可选习惯，请联系管理员添加。</text>
+    </view>
+    <scroll-view wx:else scroll-y="true" class="habit-list">
+      <view wx:for="{{habits}}" wx:key="id" class="habit-item" bindtap="navigateToChPkin" data-habit-id="{{item.id}}" data-habit-name="{{item.name}}">
+        <view class="habit-name">{{item.name}}</view>
+        <view class="habit-description">{{item.description || '暂无描述'}}</view>
+        <view class="habit-reward">奖励积分: {{item.points_reward || 0}}</view>
+      </view>
+    </scroll-view>
+  </block>
+</view>

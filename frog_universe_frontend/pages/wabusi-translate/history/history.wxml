@@ -1,0 +1,41 @@
+<!--pages/wabusi-translate/history/history.wxml-->
+<view class="container">
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <text>加载翻译历史中...</text>
+  </view>
+  <block wx:else>
+    <view wx:if="{{history.length === 0 && !error}}" class="empty-container">
+      <text>您还没有翻译记录哦！</text>
+      <button class="nav-button" bindtap="navigateToTranslate">去翻译</button>
+    </view>
+    <view wx:if="{{error}}" class="error-message">
+      <text>{{error}}</text>
+      <button bindtap="fetchHistory" class="retry-button">重试</button>
+    </view>
+    <scroll-view wx:else scroll-y="true" class="history-list" bindscrolltolower="loadMoreHistory">
+      <view wx:for="{{history}}" wx:key="id" class="history-item card">
+        <view class="item-header">
+          <text class="age-group-display">{{item.child_age_group_display}}风格</text>
+          <text class="date-display">{{item.created_at_formatted}}</text>
+        </view>
+        <view class="text-section">
+          <view class="text-label">原文 ({{item.char_count}}字):</view>
+          <text class="original-text" selectable="true">{{item.original_text}}</text>
+        </view>
+        <view class="text-section">
+          <view class="text-label">转换后:</view>
+          <text class="translated-text" selectable="true">{{item.translated_text || '翻译处理中或失败...'}}</text>
+        </view>
+        <view wx:if="{{item.is_free_tier_used}}" class="free-tier-tag">
+            <text>免费额度</text>
+        </view>
+      </view>
+      <view wx:if="{{isFetchingMore && !allDataLoaded}}" class="loading-more">
+        <text>加载更多中...</text>
+      </view>
+      <view wx:if="{{allDataLoaded && history.length > 0}}" class="all-loaded-message">
+        <text>已加载全部记录</text>
+      </view>
+    </scroll-view>
+  </block>
+</view>

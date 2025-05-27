@@ -1,0 +1,25 @@
+<!--pages/habit-tracking/checkin/checkin.wxml-->
+<view class="container">
+  <view class="habit-info-card">
+    <view class="habit-name-title">打卡习惯</view>
+    <view class="habit-name">{{habitName}}</view>
+  </view>
+
+  <view class="upload-section">
+    <button type="primary" bindtap="chooseImage" class="upload-btn" loading="{{isUploading}}">
+      {{tempPhotoPath ? '重新选择照片' : '选择打卡照片'}}
+    </button>
+    <view wx:if="{{tempPhotoPath}}" class="image-preview-container">
+      <image src="{{tempPhotoPath}}" mode="aspectFit" class="image-preview"></image>
+    </view>
+    <view wx:if="{{!tempPhotoPath && !isUploading}}" class="upload-placeholder">
+      <text>请选择一张照片作为打卡记录</text>
+    </view>
+  </view>
+
+  <button type="warn" bindtap="submitCheckin" class="submit-btn" disabled="{{!photoUrl || isSubmitting}}" loading="{{isSubmitting}}">
+    提交打卡
+  </button>
+
+  <view wx:if="{{error}}" class="error-message">{{error}}</view>
+</view>

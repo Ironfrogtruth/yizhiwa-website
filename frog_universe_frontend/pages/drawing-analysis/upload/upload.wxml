@@ -1,0 +1,43 @@
+<!--pages/drawing-analysis/upload/upload.wxml-->
+<view class="container">
+  <view class="page-title">上传画作进行AI分析</view>
+
+  <view class="upload-section card">
+    <button type="primary" bindtap="chooseImage" class="upload-btn" loading="{{isUploadingLocal}}">
+      {{tempPhotoPath ? '重新选择画作' : '选择画作图片'}}
+    </button>
+    <view wx:if="{{tempPhotoPath}}" class="image-preview-container">
+      <image src="{{tempPhotoPath}}" mode="aspectFit" class="image-preview"></image>
+    </view>
+    <view wx:if="{{!tempPhotoPath && !isUploadingLocal}}" class="upload-placeholder">
+      <text>请选择一张您或孩子的画作</text>
+    </view>
+  </view>
+
+  <!-- Optional: Child Selection -->
+  <view class="child-selection-section card" wx:if="{{children.length > 0}}">
+    <view class="card-title">选择关联的孩子 (可选)</view>
+    <picker bindchange="bindChildChange" value="{{selectedChildIndex}}" range="{{children}}" range-key="nickname">
+      <view class="picker">
+        当前选择: {{children[selectedChildIndex].nickname || '不关联特定孩子'}}
+      </view>
+    </picker>
+  </view>
+   <view class="child-selection-section card" wx:if="{{children.length === 0 && !isLoadingChildren}}">
+    <view class="card-title">孩子信息</view>
+    <text class="no-children-text">您还没有添加孩子信息，<navigator url="/pages/children/manage" class="link-text">去添加?</navigator></text>
+  </view>
+
+
+  <button 
+    type="warn" 
+    bindtap="submitDrawing" 
+    class="submit-btn" 
+    disabled="{{!simulatedPhotoUrl || isSubmitting}}" 
+    loading="{{isSubmitting}}">
+    {{isSubmitting ? '提交中...' : '上传并提交分析'}}
+  </button>
+
+  <view wx:if="{{error}}" class="error-message">{{error}}</view>
+  <view wx:if="{{successMessage}}" class="success-message">{{successMessage}}</view>
+</view>

@@ -1,0 +1,116 @@
+/* pages/waerwen-game/results/results.wxss */
+.container {
+  padding: 30rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #6dd5ed, #2193b0); /* Blue gradient */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.results-card {
+  background-color: rgba(255, 255, 255, 0.95); /* Slightly transparent white */
+  padding: 40rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.15);
+  text-align: center;
+  width: 100%;
+  max-width: 650rpx;
+}
+
+.results-header {
+  margin-bottom: 30rpx;
+}
+
+.result-icon {
+  width: 180rpx;
+  height: 180rpx;
+  margin-bottom: 20rpx;
+}
+
+.results-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #2c3e50; /* Dark Blue */
+}
+
+.score-display {
+  margin-bottom: 30rpx;
+}
+
+.score-label {
+  font-size: 32rpx;
+  color: #34495e; /* Blue Grey */
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.score-value {
+  font-size: 60rpx;
+  font-weight: bold;
+  color: #27ae60; /* Green for score */
+}
+
+.feedback-section {
+  margin-bottom: 30rpx;
+}
+
+.feedback-text {
+  font-size: 30rpx;
+  color: #555;
+  line-height: 1.6;
+  padding: 15rpx;
+  background-color: #eaf2f8; /* Light blue background for feedback */
+  border-radius: 8rpx;
+  display: inline-block;
+}
+
+.stats-section {
+  margin-bottom: 30rpx;
+  font-size: 26rpx;
+  color: #7f8c8d; /* Muted color */
+}
+.stat-item {
+    margin-bottom: 5rpx;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column; /* Stack buttons on small screens */
+  gap: 20rpx; /* Space between buttons */
+  margin-top: 20rpx;
+  width: 100%;
+}
+
+.action-btn {
+  padding: 22rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  border-radius: 10rpx;
+  border: none;
+  width: 100%; /* Make buttons full width of their container */
+  box-sizing: border-box;
+}
+
+.play-again-btn {
+  background-color: #3498db; /* Blue */
+  color: white;
+}
+
+.back-home-btn {
+  background-color: #95a5a6; /* Grey */
+  color: white;
+}
+
+/* Responsive for slightly wider screens if container allows */
+@media (min-width: 600px) {
+  .actions {
+    flex-direction: row; /* Side by side on wider screens */
+    justify-content: space-around;
+  }
+  .action-btn {
+    width: 48%; /* Adjust width for side by side */
+  }
+}

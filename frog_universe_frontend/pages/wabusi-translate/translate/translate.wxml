@@ -1,0 +1,83 @@
+<!--pages/wabusi-translate/translate/translate.wxml-->
+<view class="container">
+  <view class="header">
+    <image class="header-image" src="/images/wabusi_banner.png" mode="aspectFit"></image> <!-- Placeholder image -->
+    <view class="page-title">娃布斯・智能翻译</view>
+    <view class="page-subtitle">让沟通更懂孩子心</view>
+  </view>
+
+  <view class="usage-status-card card">
+    <view class="card-title">翻译特权</view>
+    <view wx:if="{{isLoadingStatus}}" class="status-loader">加载中...</view>
+    <block wx:else>
+      <view wx:if="{{usageStatus.is_subscribed}}" class="status-subscribed">
+        <text class="subscribed-text">VIP订阅生效中，畅享翻译！</text>
+        <text wx:if="{{usageStatus.subscription_expires_at}}" class="expiry-text">有效期至: {{usageStatus.subscription_expires_at_formatted}}</text>
+      </view>
+      <block wx:else>
+        <view class="status-free">
+          <text>今日 {{usageStatus.char_limit_for_free_tier || 70}}字内免费次数: {{usageStatus.free_requests_today_under_70_chars || 0}} / {{usageStatus.max_free_requests_under_70_chars_per_day || 3}}</text>
+          <button 
+            wx:if="{{(usageStatus.free_requests_today_under_70_chars || 0) <= 0 && charCount <= (usageStatus.char_limit_for_free_tier || 70)}}" 
+            class="subscribe-inline-btn" 
+            bindtap="navigateToSubscribe">升级VIP</button>
+        </view>
+      </block>
+    </block>
+  </view>
+
+  <view class="translation-card card">
+    <view class="card-title">输入要转换的文字</view>
+    <textarea 
+      class="original-text-area" 
+      placeholder="在此输入您想对孩子说的话..."
+      value="{{originalText}}"
+      maxlength="500" 
+      auto-height
+      show-confirm-bar="{{false}}"
+      bindinput="handleTextInput">
+    </textarea>
+    <view class="char-count-display">
+      当前字数: {{charCount}}
+      <text wx:if="{{!usageStatus.is_subscribed && charCount <= (usageStatus.char_limit_for_free_tier || 70)}}"> / {{usageStatus.char_limit_for_free_tier || 70}} (免费额度)</text>
+    </view>
+
+    <view class="age-group-selector">
+      <view class="selector-label">选择孩子年龄段 (对话风格):</view>
+      <radio-group class="radio-group" bindchange="handleAgeGroupChange">
+        <label class="radio-item" wx:for="{{ageGroupOptions}}" wx:key="value">
+          <radio value="{{item.value}}" checked="{{item.value === selectedAgeGroup}}"/>
+          <text>{{item.name}}</text>
+        </label>
+      </radio-group>
+    </view>
+
+    <button 
+      class="translate-btn" 
+      bindtap="handleTranslate" 
+      disabled="{{!originalText.length || isTranslating}}"
+      loading="{{isTranslating}}">
+      智能转换为儿童友好语言
+    </button>
+  </view>
+
+  <view wx:if="{{translatedText}}" class="translated-result-card card">
+    <view class="card-title">转换结果</view>
+    <text class="translated-text" selectable="true">{{translatedText}}</text>
+    <view wx:if="{{lastTranslationWasFree}}" class="free-tier-notice">
+      <text>✨ 本次使用了免费额度进行翻译 ✨</text>
+    </view>
+  </view>
+  
+  <view wx:if="{{error}}" class="error-message">{{error}}</view>
+
+  <view class="actions-footer">
+    <button class="footer-btn history-btn" bindtap="navigateToHistory">查看历史记录</button>
+    <button 
+        wx:if="{{!usageStatus.is_subscribed && ((usageStatus.free_requests_today_under_70_chars || 0) <= 0 || charCount > (usageStatus.char_limit_for_free_tier || 70))}}" 
+        class="footer-btn subscribe-footer-btn" 
+        bindtap="navigateToSubscribe">
+        订阅解锁更多 / 长文本翻译
+    </button>
+  </view>
+</view>

@@ -1,0 +1,175 @@
+/* pages/waerwen-game/index/index.wxss */
+.container {
+  padding: 20rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: #eef3f7; /* Light blue-grey background */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.header {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.header-image {
+  width: 200rpx; /* Adjust as needed */
+  height: 200rpx; /* Adjust as needed */
+  margin-bottom: 10rpx;
+  border-radius: 20rpx; /* Soften edges if it's a banner */
+}
+
+.page-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #2c3e50; /* Dark blue */
+  margin-bottom: 8rpx;
+}
+
+.page-subtitle {
+  font-size: 28rpx;
+  color: #3498db; /* Bright blue */
+}
+
+.status-loader {
+  padding: 30rpx;
+  color: #555;
+  font-size: 28rpx;
+}
+
+.card {
+  background-color: #fff;
+  width: 100%;
+  max-width: 700rpx; /* Max width for larger screens */
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 6rpx 18rpx rgba(44, 62, 80, 0.1);
+  box-sizing: border-box;
+}
+
+.card-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 25rpx;
+  text-align: center;
+  border-bottom: 2rpx solid #ecf0f1; /* Light separator */
+  padding-bottom: 15rpx;
+}
+
+/* Usage Status Card */
+.usage-status-card text {
+  display: block;
+  text-align: center;
+  font-size: 28rpx;
+  margin-bottom: 10rpx;
+}
+.status-subscribed .subscribed-text {
+  color: #27ae60; /* Green for subscribed */
+  font-weight: bold;
+}
+.status-subscribed .expiry-text {
+  color: #7f8c8d; /* Muted color for expiry */
+  font-size: 24rpx;
+}
+.status-free text {
+  color: #e67e22; /* Orange for free status */
+}
+.subscribe-prompt-btn {
+  margin-top: 15rpx;
+  background-color: #f39c12; /* Yellow-Orange */
+  color: white;
+  font-size: 26rpx;
+  padding: 10rpx 20rpx;
+  border-radius: 8rpx;
+  border: none;
+}
+
+/* Age Tier Selection */
+.age-tier-selection .tier-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx; /* Space between buttons */
+}
+
+.tier-btn {
+  padding: 25rpx;
+  border-radius: 12rpx;
+  text-align: left;
+  border: 2rpx solid transparent;
+  transition: all 0.3s ease;
+  background-color: #ecf0f1; /* Light grey */
+  color: #34495e; /* Dark blue-grey text */
+}
+.tier-btn.selected {
+  border-color: #3498db;
+  background-color: #d6eaf8; /* Light blue */
+  box-shadow: 0 4rpx 10rpx rgba(52, 152, 219, 0.2);
+}
+
+.tier-btn .tier-name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+.tier-btn .tier-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #7f8c8d;
+}
+
+.tier-low.selected { border-color: #2ecc71; background-color: #e8f8f5; } /* Green */
+.tier-mid.selected { border-color: #e67e22; background-color: #fef5e7; } /* Orange */
+.tier-high.selected { border-color: #e74c3c; background-color: #fdedec; } /* Red */
+
+
+/* Game Settings */
+.game-settings .setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15rpx 0;
+}
+.game-settings .setting-label {
+  font-size: 30rpx;
+  color: #34495e;
+}
+.game-settings .picker-value {
+  font-size: 30rpx;
+  color: #3498db;
+  padding: 10rpx 20rpx;
+  border: 1rpx solid #bdc3c7;
+  border-radius: 8rpx;
+}
+
+
+.start-game-btn {
+  width: 100%;
+  max-width: 700rpx;
+  padding: 25rpx;
+  font-size: 34rpx;
+  font-weight: bold;
+  color: white;
+  background-color: #27ae60; /* Green */
+  border-radius: 12rpx;
+  margin-top: 20rpx;
+  border: none;
+}
+.start-game-btn[disabled] {
+  background-color: #bdc3c7; /* Grey when disabled */
+  color: #7f8c8d;
+}
+
+.error-message {
+  color: #c0392b; /* Dark red */
+  text-align: center;
+  padding: 20rpx;
+  margin-top: 20rpx;
+  width: 100%;
+  font-size: 28rpx;
+}

@@ -1,0 +1,31 @@
+<!--index.wxml-->
+<view class="container">
+  <view class="userinfo">
+    <block wx:if="{{canIUseGetUserProfile}}">
+      <button wx:if="{{!hasUserInfo}}" bindtap="getUserProfile"> 获取头像昵称 </button>
+      <image wx:else bindtap="navigateToLogs" class="userinfo-avatar" src="{{userInfo.avatarUrl}}" mode="cover"></image> <!-- Changed bindViewTap to navigateToLogs for consistency -->
+      <text wx:else class="userinfo-nickname">{{userInfo.nickName}}</text>
+    </block>
+    <block wx:elif="{{!hasUserInfo && canIUse}}">
+      <button open-type="getUserInfo" bindgetuserinfo="getUserInfo"> 获取头像昵称 </button>
+    </block>
+    <block wx:elif="{{canIUseOpenData}}">
+      <open-data type="userAvatarUrl"></open-data>
+      <open-data type="userNickName"></open-data>
+    </block>
+    <block wx:else>
+      <text>请升级微信版本</text>
+    </block>
+  </view>
+  <view class="usermotto">
+    <text class="motto">{{motto}}</text>
+  </view>
+
+  <view class="section-navigation">
+    <button type="default" class="nav-button" bindtap="navigateToHabitTracking">习惯打卡 (娃利略)</button>
+    <button type="default" class="nav-button" bindtap="navigateToDrawingAnalysis">绘画解析 (娃芬奇)</button>
+    <button type="default" class="nav-button" bindtap="navigateToWaerwenGame">智慧问答 (娃尔文)</button>
+    <button type="default" class="nav-button" bindtap="navigateToWabusiTranslate">智能翻译 (娃布斯)</button>
+    <button type="default" class="nav-button" bindtap="navigateToLogs">查看启动日志</button> 
+  </view>
+</view>

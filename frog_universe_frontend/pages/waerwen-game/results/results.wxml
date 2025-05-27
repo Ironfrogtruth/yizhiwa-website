@@ -1,0 +1,30 @@
+<!--pages/waerwen-game/results/results.wxml-->
+<view class="container">
+  <view class="card results-card">
+    <view class="results-header">
+      <image wx:if="{{scorePercentage >= 80}}" class="result-icon" src="/images/waerwen_great.png" mode="aspectFit"></image> <!-- Placeholder -->
+      <image wx:elif="{{scorePercentage >= 60}}" class="result-icon" src="/images/waerwen_good.png" mode="aspectFit"></image> <!-- Placeholder -->
+      <image wx:else class="result-icon" src="/images/waerwen_try_again.png" mode="aspectFit"></image> <!-- Placeholder -->
+      <view class="results-title">挑战完成!</view>
+    </view>
+
+    <view class="score-display">
+      <text class="score-label">你的得分:</text>
+      <text class="score-value">{{score}} / {{totalQuestions}}</text>
+    </view>
+
+    <view class="feedback-section">
+      <text class="feedback-text">{{feedback}}</text>
+    </view>
+
+    <view class="stats-section" wx:if="{{ageTierDisplay}}">
+        <view class="stat-item">年龄段: {{ageTierDisplay}}</view>
+        <!-- Add more stats if available and relevant, e.g., time_taken -->
+    </view>
+
+    <view class="actions">
+      <button class="action-btn play-again-btn" bindtap="playAgain">再玩一次</button>
+      <button class="action-btn back-home-btn" bindtap="navigateToHome">返回游戏首页</button>
+    </view>
+  </view>
+</view>

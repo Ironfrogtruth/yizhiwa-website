@@ -1,0 +1,93 @@
+<!--pages/waerwen-game/game/game.wxml-->
+<view class="container">
+  <view wx:if="{{isLoadingQuestions || !currentQuestion}}" class="loading-container">
+    <text>{{loadingText}}</text>
+  </view>
+  <block wx:else>
+    <view class="game-header">
+      <view class="progress-bar-container">
+        <progress 
+          percent="{{((currentQuestionIndex + 1) / questions.length) * 100}}" 
+          stroke-width="12" 
+          activeColor="#3498db" 
+          backgroundColor="#ecf0f1" 
+          borderRadius="6"
+          aria-label="题目进度"></progress>
+      </view>
+      <view class="progress-text">题目 {{currentQuestionIndex + 1}} / {{questions.length}}</view>
+      <view wx:if="{{currentQuestion.difficulty}}" class="difficulty-text">难度: {{currentQuestion.difficulty}}</view>
+    </view>
+
+    <view class="question-card card">
+      <view class="question-type-display">{{questionTypeDisplay}}</view>
+      
+      <!-- MEMORY_PHRASE -->
+      <block wx:if="{{currentQuestion.question_type === 'memory_phrase'}}">
+        <view wx:if="{{!memoryPhaseEnded}}" class="memory-phrase-display">
+          <view class="instruction-text">请记住下面的句子 ({{memoryTimer}}s):</view>
+          <text class="phrase-text">{{currentQuestion.content.phrase_to_remember}}</text>
+        </view>
+        <view wx:else>
+          <view class="instruction-text">请回忆并输入您记住的句子：</view>
+          <textarea 
+            class="answer-textarea"
+            placeholder="在此输入您记住的句子" 
+            value="{{userAnswers[currentQuestionIndex].answer}}"
+            bindinput="handleTextInput"
+            maxlength="100"
+            auto-height>
+          </textarea>
+        </view>
+      </block>
+
+      <!-- FILL_BLANK -->
+      <block wx:elif="{{currentQuestion.question_type === 'fill_blank'}}">
+        <view class="instruction-text">请根据提示完成句子：</view>
+        <view class="fill-blank-sentence">{{currentQuestion.content.sentence_template}}</view>
+        <input 
+          type="text" 
+          class="answer-input"
+          placeholder="输入合适的词语" 
+          value="{{userAnswers[currentQuestionIndex].answer}}"
+          bindinput="handleTextInput"
+          maxlength="50"/>
+      </block>
+
+      <!-- HISTORY_FACT, POEM_RIDDLE (MCQ), IDIOM_EXPLANATION (MCQ) -->
+      <block wx:elif="{{currentQuestion.content.options && currentQuestion.content.options.length > 0}}">
+        <view class="instruction-text">请选择正确的答案：</view>
+        <view class="question-text-mcq">{{currentQuestion.content.question || currentQuestion.content.riddle || currentQuestion.content.idiom}}</view>
+        <radio-group class="options-group" bindchange="handleRadioChange">
+          <label class="option-item" wx:for="{{currentQuestion.content.options}}" wx:key="*this" wx:for-item="option">
+            <radio value="{{option}}" checked="{{option === userAnswers[currentQuestionIndex].answer}}"/>
+            <text>{{option}}</text>
+          </label>
+        </radio-group>
+      </block>
+      
+      <!-- POEM_RIDDLE (Open Answer), IDIOM_EXPLANATION (Open Answer) -->
+      <block wx:else>
+        <view class="instruction-text">请根据以下内容回答问题：</view>
+        <view class="question-text-open">{{currentQuestion.content.question || currentQuestion.content.riddle || currentQuestion.content.idiom}}</text>
+        <textarea 
+            class="answer-textarea"
+            placeholder="在此输入您的答案" 
+            value="{{userAnswers[currentQuestionIndex].answer}}"
+            bindinput="handleTextInput"
+            maxlength="100"
+            auto-height>
+        </textarea>
+      </block>
+    </view>
+
+    <button 
+      class="action-button" 
+      bindtap="handleNextOrSubmit" 
+      disabled="{{isLoadingQuestions || (currentQuestion.question_type === 'memory_phrase' && !memoryPhaseEnded)}}">
+      {{currentQuestionIndex === questions.length - 1 ? '完成并提交' : '下一题'}}
+    </button>
+    
+    <view wx:if="{{error}}" class="error-message">{{error}}</view>
+
+  </block>
+</view>
