@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重客服务作战中台 Demo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/heavy-demo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+    <div class="container">
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../images/logo.png" alt="益智蛙">
+                <span>益智蛙</span>
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">主页</a></li>
+                <li><a href="articles.html">文章</a></li>
+                <li><a href="heavy-customer-demo.html" class="active">重客作战Demo</a></li>
+            </ul>
+        </nav>
+        <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+    </div>
+</header>
+
+<main class="demo-main">
+    <section class="battle-hero">
+        <div class="container">
+            <span class="brand-chip">平安健康橙色主题 · 准交付级演示</span>
+            <h1>重客服务作战中台</h1>
+            <p>客户主档 + 阶段流程 + 动作工单 + 通知催办 + 通报监控 + 续约战情</p>
+            <div class="hero-actions">
+                <button class="btn-primary" data-scroll="#role-workbench">进入角色工作台</button>
+                <button class="btn-secondary" data-scroll="#rule-engine">查看规则引擎</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="role-workbench" class="container section-space">
+        <div class="section-title">
+            <h2>分权限角色工作台</h2>
+            <p>登录后按角色路由到专属首页，避免“一个首页适配所有角色”的效率损耗。</p>
+        </div>
+        <div class="role-tabs" id="role-tabs"></div>
+        <div id="role-panels"></div>
+    </section>
+
+    <section class="container section-space">
+        <div class="section-title">
+            <h2>七大核心对象（对象模型）</h2>
+            <p>从“工单系统”升级为“作战中台”，核心在于对象关系与证据链。</p>
+        </div>
+        <div class="object-grid" id="object-grid"></div>
+    </section>
+
+    <section class="container section-space">
+        <div class="section-title">
+            <h2>状态机 + 路由 + 催办闭环</h2>
+            <p>客户状态机、工单状态机、风险状态机统一驱动流程并联动提醒。</p>
+        </div>
+        <div class="three-col">
+            <article class="panel">
+                <h3>客户状态机</h3>
+                <ul id="customer-state-list" class="state-list"></ul>
+            </article>
+            <article class="panel">
+                <h3>工单状态机</h3>
+                <ul id="ticket-state-list" class="state-list"></ul>
+            </article>
+            <article class="panel">
+                <h3>风险状态机</h3>
+                <ul id="risk-state-list" class="state-list"></ul>
+            </article>
+        </div>
+        <article class="panel route-panel">
+            <h3>典型路由编排（审核通过后）</h3>
+            <ol id="route-list" class="route-list"></ol>
+        </article>
+    </section>
+
+    <section id="rule-engine" class="container section-space">
+        <div class="section-title">
+            <h2>策略配置与提醒引擎</h2>
+            <p>按客户层级、阶段、超时程度动态决定动作包、资源包、通知路径和升级链路。</p>
+        </div>
+        <div class="two-col">
+            <article class="panel">
+                <h3>规则试算器（Demo）</h3>
+                <form id="rule-form" class="rule-form">
+                    <label>客户层级
+                        <select id="customer-level">
+                            <option value="top200">TOP200</option>
+                            <option value="key">重客</option>
+                            <option value="normal">非重客</option>
+                        </select>
+                    </label>
+                    <label>当前阶段
+                        <select id="phase-level">
+                            <option value="p1">P1 建联宣导</option>
+                            <option value="p2">P2 服销运营</option>
+                            <option value="p3">P3 续约促进</option>
+                        </select>
+                    </label>
+                    <label>节点超时（小时）
+                        <input id="overdue-hours" type="number" min="0" value="0">
+                    </label>
+                    <button type="submit" class="btn-primary">生成策略</button>
+                </form>
+            </article>
+            <article class="panel">
+                <h3>引擎输出</h3>
+                <div id="rule-result" class="rule-result"></div>
+            </article>
+        </div>
+    </section>
+
+    <section class="container section-space">
+        <div class="section-title">
+            <h2>战情看板（管理层视角）</h2>
+            <p>聚焦卡点、风险、续约窗口与区域排名，支持战情室拉齐。</p>
+        </div>
+        <div class="kpi-grid" id="kpi-grid"></div>
+        <div class="panel">
+            <h3>红黄灯客户池</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>客户</th>
+                        <th>层级</th>
+                        <th>阶段</th>
+                        <th>风险</th>
+                        <th>责任人</th>
+                        <th>动作建议</th>
+                    </tr>
+                </thead>
+                <tbody id="risk-table-body"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script src="../js/heavy-demo.js"></script>
+</body>
+</html>
